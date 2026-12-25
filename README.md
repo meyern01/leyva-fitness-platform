@@ -1,39 +1,52 @@
-<div align="center">
+<img src="img/portada.webp" width="100%" alt="Leyva Fitness">
 
-# Leyva Fitness — Plataforma para entrenador personal
+# Leyva Fitness
 
-**Portal dual entrenador/cliente con autenticación independiente, seguridad "deny-all" y cálculo automático de macros.**
-<br/>
-*Dual trainer/client portal with independent auth, deny-all security and automatic macro calculation.*
+La página y el portal de un entrenador personal. Sus clientes ven su rutina, su dieta y su avance; el entrenador los atiende a todos desde un solo panel.
 
-![Estado](https://img.shields.io/badge/Estado-En_producci%C3%B3n-22c55e?style=for-the-badge)
-![Proyecto de cliente](https://img.shields.io/badge/Proyecto_de_cliente-Client_project-13405C?style=for-the-badge)
-![Hecho por Kodiak](https://img.shields.io/badge/Hecho_por-Kodiak-0B1F33?style=for-the-badge)
+<a href="https://leyva.getkodiak.dev"><img src="img/b-probar.png" height="46" alt="Probarlo en vivo"></a> &nbsp; <a href="https://getkodiak.dev/proyectos/leyva"><img src="img/b-explicacion.png" height="46" alt="Ver pantalla por pantalla"></a>
 
-<img src="https://skillicons.dev/icons?i=react,vite,ts,supabase,deno,postgres&theme=dark" alt="Stack" />
+<img src="img/en-uso.webp" width="100%" alt="Video corto de Leyva Fitness en uso">
 
-</div>
+## El problema
 
-<!-- Agrega aquí una captura del editor de rutinas (guárdala en /docs):
-<p align="center"><img src="docs/editor.png" width="90%" alt="Editor de rutinas" /></p>
--->
+Cada cliente nuevo empezaba en un formulario de Google. El entrenador pasaba los datos a Excel y armaba las rutinas y las dietas una por una, cada una en su PDF.
 
----
+## Lo que hicimos
 
-## El problema · The problem
+El cuestionario vive en su página: al aceptar una solicitud, el cliente queda registrado con sus datos. La rutina y la dieta se arman en el panel, le llegan al cliente a su portal y el PDF sale solo.
 
-Un entrenador personal necesitaba entregar rutinas y planes de alimentación a sus clientes en un solo lugar, sin exponer los datos de un cliente a otro.
+## Pantalla por pantalla
 
-> *A personal trainer needed one place to deliver workouts and meal plans without exposing one client's data to another.*
+### Para quien entrena
 
-## Funcionalidades · Features
+<table>
+<tr>
+<td valign="top" width="50%"><img src="img/rutina.webp" alt="Su rutina del día"><br><b>Su rutina del día</b><br>Cada ejercicio con sus series y el peso que levantó.</td>
+<td valign="top" width="50%"><img src="img/dieta.webp" alt="Su dieta, plato por plato"><br><b>Su dieta, plato por plato</b><br>Qué comer, cuántos gramos y otra opción para cambiarle.</td>
+</tr>
+<tr>
+<td valign="top" width="50%"><img src="img/avance.webp" alt="Su avance"><br><b>Su avance</b><br>Registra peso, medidas y fotos. Al avanzar sube de rango.</td>
+<td width="50%"></td>
+</tr>
+</table>
 
-- **Portal dual**: uno para el entrenador y otro para sus clientes, con **dos sistemas de autenticación JWT independientes** y contraseñas cifradas con bcrypt.
-- **Editor de rutinas y dietas** para cada cliente.
-- **Cálculo automático de macros** con la API de USDA FoodData Central.
-- Correos transaccionales con Resend.
+### Para el entrenador
 
-## Arquitectura "deny-all" · Security
+<table>
+<tr>
+<td valign="top" width="50%"><img src="img/panel.webp" alt="Todo su día en una pantalla"><br><b>Todo su día en una pantalla</b><br>Quién escribió, quién debe y a quién se le vence el plan.</td>
+<td valign="top" width="50%"><img src="img/rutinas.webp" alt="Panel de rutinas"><br><b>Panel de rutinas</b><br>Arma el plan por días o parte de una plantilla.</td>
+</tr>
+<tr>
+<td valign="top" width="50%"><img src="img/videos.webp" alt="Sus propios videos"><br><b>Sus propios videos</b><br>Sube uno por ejercicio y le sale a cada cliente.</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+Los nombres y las cantidades de las imágenes son de ejemplo.
+
+## Arquitectura "deny-all"
 
 El navegador **no tiene acceso directo a la base de datos**. Todo pasa por Edge Functions que validan el rol antes de leer o escribir.
 
@@ -48,33 +61,29 @@ flowchart LR
     EF --> RS["Resend"]
 ```
 
-## Stack
+## Tecnología
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React · Vite · TypeScript |
+| Frontend | React, Vite, TypeScript |
 | Backend | Supabase Edge Functions (Deno) |
 | Datos | PostgreSQL (Supabase) |
-| Integraciones | USDA FoodData Central API · Resend |
-| Seguridad | JWT independientes por rol · bcrypt · deny-all |
+| Integraciones | USDA FoodData Central API, Resend |
+| Seguridad | JWT independientes por rol, bcrypt, deny-all |
 
-## Capturas · Screenshots
+## Código
 
-<!-- Agrega capturas en /docs y descomenta:
-| Portal entrenador | Portal cliente | Macros |
-|---|---|---|
-| ![](docs/entrenador.png) | ![](docs/cliente.png) | ![](docs/macros.png) |
--->
+El código es privado por acuerdo con el cliente. Puedo enseñarlo funcionando en una llamada.
 
-## Código · Source code
+<details>
+<summary><b>In English</b></summary>
 
-El código es **privado por acuerdo con el cliente**. Puedo mostrar una demostración en vivo en entrevista.
-<br/>*Source code is private under client agreement — live walkthrough available on request.*
+<br>
+
+A personal trainer platform: a client portal for workouts, meals and progress, and one panel for the trainer. [Try it live](https://leyva.getkodiak.dev). The source code is private under client agreement.
+
+</details>
 
 ---
 
-<div align="center">
-
-Desarrollado por **[Alfonso Méndez](https://github.com/meyern01)** · **[Kodiak](https://getkodiak.dev)**
-
-</div>
+Hecho por [Alfonso Méndez](https://github.com/meyern01) en [Kodiak](https://getkodiak.dev). ¿Quieres algo así para tu negocio? Escribe a [contacto@getkodiak.dev](mailto:contacto@getkodiak.dev).
